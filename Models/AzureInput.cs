@@ -17,5 +17,8 @@ namespace Notification.Models
         public string recipientEmail { get; set; }
         public string ccEmail { get; set; }
         public string bccEmail { get; set; }
+
+        public string UserName { get; set; }
+        public string Password { get; set; }
     }
 }

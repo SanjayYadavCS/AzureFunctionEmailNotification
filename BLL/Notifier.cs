@@ -18,7 +18,7 @@ namespace Notification.BLL
             //sanjaycloudservice @gmail.com
             //abwlivgomtcddhfe
 
-            var smtpClient = new SmtpClient(HtmlHelpers.GetConfig("Smtp:Hostt"))
+            var smtpClient = new SmtpClient(HtmlHelpers.GetConfig("Smtp:Host"))
             {
                 Port = int.Parse(HtmlHelpers.GetConfig("Smtp:Port")),
                 Credentials = new NetworkCredential(HtmlHelpers.GetConfig("Smtp:Username"), HtmlHelpers.GetConfig("Smtp:Password")),
@@ -30,7 +30,7 @@ namespace Notification.BLL
 
             MailMessage emailMessage = new MailMessage
             {
-                From = new MailAddress(HtmlHelpers.GetConfig("Smtp:SystemEmail"), HtmlHelpers.GetConfig("Smtp:SystemName")),
+                From = new MailAddress("sanjaycloudservice@gmail.com", "abwlivgomtcddhfe"),
                 Subject = detailType,
                 Body = message,
                 IsBodyHtml = false,

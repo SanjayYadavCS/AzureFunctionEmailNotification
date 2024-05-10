@@ -40,20 +40,27 @@ namespace Notification
                 if (!string.IsNullOrWhiteSpace(requestBody))
                 {
                     AzureInput? azureInput = JsonSerializer.Deserialize<AzureInput>(requestBody);
+
                     if (azureInput != null && Settings != null)
                     {
-                        bool success = await Notifier.QueueSystemNotificationAsync(
-                            actingUserName: HtmlHelpers.GetConfig("System:SystemEmailName"),
-                            recipientUserName: azureInput.recipientUserName,
-                            template: azureInput.template,
-                            detailType: azureInput.detailType,
-                            detailId: azureInput.detailId,
-                            message: azureInput.message,
-                            replyToEmail: azureInput.replyToEmail,
-                            recipientEmail: azureInput.recipientEmail,
-                            ccEmail: azureInput.ccEmail,
-                            bccEmail: azureInput.bccEmail
-                        ).ConfigureAwait(false);
+                        var u = HtmlHelpers.GetConfig("System:LoginUserName");
+                        var p = HtmlHelpers.GetConfig("System:LoginPassword");
+
+                        if (azureInput.UserName.Equals(u.Trim()) && azureInput.Password.Equals(p.Trim()))
+                        {
+                            bool success = await Notifier.QueueSystemNotificationAsync(
+                                actingUserName: HtmlHelpers.GetConfig("Smtp:SystemEmailName"),
+                                recipientUserName: azureInput.recipientUserName,
+                                template: azureInput.template,
+                                detailType: azureInput.detailType,
+                                detailId: azureInput.detailId,
+                                message: azureInput.message,
+                                replyToEmail: azureInput.replyToEmail,
+                                recipientEmail: azureInput.recipientEmail,
+                                ccEmail: azureInput.ccEmail,
+                                bccEmail: azureInput.bccEmail
+                            ).ConfigureAwait(false);
+                        }
                     }
                 }
             }
